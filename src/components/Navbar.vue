@@ -1,0 +1,79 @@
+<template>
+  <nav class="p-4 bg-white font-manrope shadow-xs rounde-sm">
+    <div class="flex justify-between w-full sm:w-[80%] mx-auto">
+      <ul class="flex gap-4 items-center">
+        <li>
+          <Logo />
+        </li>
+        <li
+          v-for="(navlink, index) in navLinks"
+          :key="index"
+          class="font-semibold"
+          v-if="!isMobile"
+        >
+          <a
+            v-if="
+              !navlink.isAuthRoute
+                ? true
+                : isAuthenticated && navlink.isAuthRoute
+            "
+            :href="navlink.href"
+            >{{ navlink.title }}</a
+          >
+        </li>
+      </ul>
+      <div v-if="!isMobile" class="flex gap-4 items-cengter">
+        <div v-if="!isAuthenticated" class="flex gap-3 items-center">
+          <button class="py-2 px-4 text-primary font-semibold">Login</button>
+          <button
+            class="py-2 px-4 bg-primary font-semibold text-white rounded-md"
+          >
+            Signup
+          </button>
+        </div>
+        <div v-if="isAuthenticated" class="flex gap-3 items-center">
+          <button class="bg-secondary py-2 px-4 font-semibold rounded-md">
+            List an Item
+          </button>
+          <button class="p-1"><ShoppingCart /></button>
+          <button class="p-1"><Bell /></button>
+          <Avatar
+            src="https://www.shutterstock.com/shutterstock/photos/1865153395/display_1500/stock-photo-portrait-of-young-smiling-woman-looking-at-camera-with-crossed-arms-happy-girl-standing-in-1865153395.jpg"
+            alt="user-avatar"
+            fallback-text="UA"
+          />
+        </div>
+      </div>
+      <button v-if="isMobile" @click="handleShowMobileMenu">
+        <Menu />
+      </button>
+    </div>
+  </nav>
+</template>
+
+<script setup lang="ts">
+import { navLinks } from "../utils/constants";
+import { Bell, Menu, ShoppingCart } from "@lucide/vue";
+import Avatar from "./ui/Avatar.vue";
+import Logo from "./Logo.vue";
+import { useIsMobile } from "@/composables/isMobile";
+
+type Props = {
+  user?: {
+    id: number | string;
+    email: string;
+    altImage?: string;
+    name?: string;
+    role?: string;
+  };
+  isAuthenticated: boolean;
+};
+
+const { isAuthenticated } = defineProps<Props>();
+const { isMobile } = useIsMobile();
+const handleShowMobileMenu = () => {
+  console.log("mobile-menu-clicked");
+};
+</script>
+
+<style lang="scss" scoped></style>
