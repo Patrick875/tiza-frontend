@@ -2,7 +2,7 @@
   <footer
     class="w-full bg-white min-h-[40vh] py-16 sm:py-6 flex flex-col justify-end border-t border-gray-200"
   >
-    <div class="md:w-[90%] mx-auto">
+    <div class="w-[90%] mx-auto">
       <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
         <div class="space-y-2 sm:space-y-4 p-2">
           <Logo />
@@ -78,7 +78,7 @@
 </template>
 
 <script lang="ts" setup>
-import { SendHorizonal, Share, Share2 } from "@lucide/vue";
+import { SendHorizonal } from "@lucide/vue";
 import Logo from "./Logo.vue";
 import { ref } from "vue";
 

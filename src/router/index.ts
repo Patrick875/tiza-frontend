@@ -1,7 +1,10 @@
 import { createRouter, createWebHistory } from "vue-router";
 import LandingPage from "../components/views/LandingPage.vue";
-import Explore from "@/components/views/Explore.vue";
 import PublicLayout from "@/components/layouts/PublicLayout.vue";
+import ListingDetails from "@/components/views/ListingDetails.vue";
+import ListingsPage from "@/components/views/ListingsPage.vue";
+import CheckoutPage from "@/components/views/CheckoutPage.vue";
+import CartPage from "@/components/views/CartPage.vue";
 
 const routes = [
   {
@@ -15,9 +18,24 @@ const routes = [
         component: LandingPage,
       },
       {
-        path: "/explore",
+        path: "listings",
         name: "explore",
-        component: Explore,
+        component: ListingsPage,
+      },
+      {
+        path: "checkout",
+        name: "checkout",
+        component: CheckoutPage,
+      },
+      {
+        path: "cart",
+        name: "cart",
+        component: CartPage,
+      },
+      {
+        path: "listings/:listingId",
+        name: "listing-details",
+        component: ListingDetails,
       },
     ],
   },

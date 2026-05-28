@@ -341,7 +341,6 @@ import {
   PcCase,
   WrenchIcon,
   Armchair,
-  Star,
   Clipboard,
   Store,
   Shield,

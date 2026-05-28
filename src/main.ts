@@ -7,20 +7,45 @@ import { queryClient } from "@/lib/queryClient";
 import { VueQueryPlugin } from "@tanstack/vue-query";
 import { VueQueryDevtools } from "@tanstack/vue-query-devtools";
 import { OhVueIcon, addIcons } from "oh-vue-icons";
-import { HiStar, HiSolidStar } from "oh-vue-icons/icons";
+import {
+  HiStar,
+  HiSolidStar,
+  BiShieldCheck,
+  MdSecurity,
+  LaBoxOpenSolid,
+  MdEditcalendar,
+  MdCalendartodayTwotone,
+  MdDeleteoutlineSharp,
+  HiInformationCircle,
+  CoLocationPin,
+} from "oh-vue-icons/icons";
+import { createPinia } from "pinia";
 
 // import PrimeVue from "primevue/config";
 // import Aura from "@primeuix/themes/aura";
 
 const app = createApp(App);
+const pinia = createPinia();
 
+app.use(pinia);
 app.use(router);
 
 app.use(VueQueryPlugin, {
   queryClient,
 });
 
-addIcons(HiStar, HiSolidStar);
+addIcons(
+  HiStar,
+  HiSolidStar,
+  BiShieldCheck,
+  MdSecurity,
+  LaBoxOpenSolid,
+  MdEditcalendar,
+  MdCalendartodayTwotone,
+  MdDeleteoutlineSharp,
+  HiInformationCircle,
+  CoLocationPin,
+);
 
 app.component("v-icon", OhVueIcon);
 

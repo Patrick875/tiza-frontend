@@ -9,7 +9,7 @@ export const productService = {
     return response.data;
   },
 
-  async getById(id: number) {
+  async getById(id: number | string) {
     const response = await api.get<ApiResponse<ProductItem>>(`/products/${id}`);
     return response.data.data;
   },

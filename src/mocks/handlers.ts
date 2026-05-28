@@ -2,7 +2,7 @@ import { http, HttpResponse, delay } from "msw";
 import { categories } from "./data/categories";
 import { products } from "./data/products";
 import { handleSort } from "@/utils/helpers";
-import type { SortParam } from "@/types";
+import type { ProductItem, ProductListItem, SortParam } from "@/types";
 
 export const handlers = [
   http.get("/api/categories", async () => {
@@ -25,10 +25,12 @@ export const handlers = [
     const distance = Number(url.searchParams.get("distance")) || 0;
     const leaseType = url.searchParams.get("leaseType") || "";
     const sort = url.searchParams.get("sort") || "";
+    const search = url.searchParams.get("query") || "";
+    const location = url.searchParams.get("location") || "";
 
     await delay(500);
 
-    let filteredProducts = [...products];
+    let filteredProducts = [...products] as ProductItem[] | ProductListItem[];
 
     if (categories && categories.length > 0) {
       filteredProducts = filteredProducts.filter((prod) =>
@@ -47,12 +49,12 @@ export const handlers = [
     }
     if (rating) {
       filteredProducts = filteredProducts.filter(
-        (prod) => prod.rating <= rating,
+        (prod) => prod.rating >= rating,
       );
     }
     if (distance) {
       filteredProducts = filteredProducts.filter((prod) =>
-        prod.distanceTo ? prod?.distanceTo >= distance : null,
+        prod.distanceTo ? prod?.distanceTo <= distance : null,
       );
     }
     if (leaseType) {
@@ -65,6 +67,51 @@ export const handlers = [
         items: filteredProducts,
         sortKey: sort as SortParam,
       });
+    }
+
+    if (location && location !== "") {
+      const lowerSearch = location.toLowerCase();
+      filteredProducts = filteredProducts.filter((prod) =>
+        prod.location.toLowerCase().includes(lowerSearch),
+      );
+    }
+    if (search && search !== "") {
+      const lowerSearch = search.toLowerCase();
+      filteredProducts = filteredProducts
+        .filter(
+          (prod) =>
+            prod.name.toLowerCase().includes(lowerSearch) ||
+            prod.category.toLowerCase().includes(lowerSearch),
+        )
+        .map(
+          ({
+            id,
+            name,
+            category,
+            altImage,
+            location,
+            rating,
+            distanceTo,
+            status,
+            price,
+            leasingType,
+            createdAt,
+            updatedAt,
+          }: ProductListItem) => ({
+            id,
+            name,
+            category,
+            altImage,
+            location,
+            rating,
+            distanceTo,
+            status,
+            price,
+            leasingType,
+            createdAt,
+            updatedAt,
+          }),
+        );
     }
 
     const sliceStart = (queryPage - 1) * querySize;
@@ -87,11 +134,12 @@ export const handlers = [
   }),
 
   http.get("/api/products/:id", async ({ params }) => {
-    await delay(500);
+    await delay(2500);
 
-    const id = Number(params.id);
+    const id = params.id;
 
-    const product = products.find((p) => p.id === id);
+    const product = products.find((p) => p.id == id);
+    console.log("prod", product);
 
     if (!product) {
       return HttpResponse.json(

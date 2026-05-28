@@ -1,5 +1,5 @@
 <template>
-  <div class="my-6 py-6">
+  <div class="my-4 md:my-6 py-6">
     <div
       v-if="loading"
       data-testid="products-loading"

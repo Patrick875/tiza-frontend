@@ -3,19 +3,20 @@ import type { BaseQueryProps, SortParam } from "@/types";
 import { useQuery } from "@tanstack/vue-query";
 import { computed, toValue, type MaybeRefOrGetter } from "vue";
 
-interface ProductQueryProps extends BaseQueryProps {
+export interface ProductQueryProps extends BaseQueryProps {
   minPrice?: string | number;
   maxPrice?: string | number;
   categories?: string;
   distance?: string | number;
   leaseType?: string;
   rating?: string | number;
+  location?: string;
   sort?: SortParam;
 }
 
 export const productsKeys = {
   all: ["products"] as const,
-  detail: (id: number) => ["products", id] as const,
+  detail: (id: number | string) => ["products", id] as const,
 };
 
 export function useGetAllProductsQuery(
@@ -37,7 +38,7 @@ export function useGetAllProductsQuery(
     gcTime: 0,
   });
 }
-export function useGetProductByIdQuery(id: number) {
+export function useGetProductByIdQuery(id: number | string) {
   return useQuery({
     queryKey: productsKeys.detail(id),
     queryFn: () => productService.getById(id),

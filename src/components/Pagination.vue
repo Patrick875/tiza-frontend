@@ -2,7 +2,7 @@
   <div
     class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
   >
-    <p class="text-sm text-gray-500">
+    <p class="text-sm text-gray-500 text-center md:text-start">
       Showing page {{ currentPage }} of {{ totalPages }}
       <span v-if="totalItems">({{ totalItems }} items)</span>
     </p>

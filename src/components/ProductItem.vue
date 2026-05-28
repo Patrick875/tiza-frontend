@@ -3,7 +3,7 @@
     class="w-full relative cursor-pointer shadow-sm flex flex-col justify-between overflow-clip rounded-lg h-[50vh] bg-white outline outline-emerald-900/20"
   >
     <div
-      class="w-fit absolute right-2 top-2 rounded-full bg-[#4CBCAF] flex gap-2 items-center capitalize text-white font-normal text-xs px-4 py-0.5"
+      class="w-fit absolute right-2 top-2 rounded-md bg-emerald-700 flex gap-2 items-center capitalize text-white font-normal text-xs px-4 py-1.5"
     >
       {{ prod.status }}
     </div>
@@ -31,9 +31,17 @@
               <p class="text-xs absolute top-0 left-4">(42)</p>
             </div>
           </div>
-          <div v-if="prod.distanceTo" class="flex gap-1 items-center text-sm">
-            <MapPin :size="16" class="text-primary" />
-            <p>{{ prod.distanceTo }} km</p>
+          <div>
+            <div
+              v-if="prod.distanceTo"
+              class="flex gap-1 justify-end items-center text-sm"
+            >
+              <MapPin :size="16" class="text-primary" />
+              <p>{{ prod.distanceTo }} km</p>
+            </div>
+            <p v-if="prod.location" class="text-sm text-end font-semibold">
+              {{ prod.location }}
+            </p>
           </div>
         </div>
         <p v-if="prod.category" class="text-gray-500 capitalize text-sm">
@@ -46,7 +54,9 @@
           {{ prod.price }} /
           <span class="lowercase">{{ prod.leasingType }}</span>
         </p>
-        <button class="text-primary">View details</button>
+        <router-link :to="`/listings/${prod.id}`" class="text-primary"
+          >View details</router-link
+        >
       </div>
     </div>
   </div>

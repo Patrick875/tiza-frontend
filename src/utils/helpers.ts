@@ -1,4 +1,5 @@
 import type { SortParam } from "@/types";
+import { format } from "date-fns";
 
 export function handleSort<T extends object>({
   items,
@@ -33,4 +34,24 @@ export function handleSort<T extends object>({
     }
     return order === "asc" ? result : -result;
   });
+}
+
+export function formatLeaseInputValue(
+  value: string | Date,
+  product: {
+    id: string | number;
+    name: string;
+    leaseType: string;
+    status: string;
+    securityDeposit: number;
+    altImage: string;
+  },
+) {
+  const date = new Date(value);
+
+  if (product?.leaseType === "HOUR") {
+    return format(date, "yyyy-MM-dd'T'HH:mm");
+  }
+
+  return format(date, "yyyy-MM-dd");
 }

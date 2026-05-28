@@ -3,7 +3,7 @@ export type SortOption = { label: string; value: string };
 export const navLinks: NavLink[] = [
   {
     title: "Explore",
-    href: "explore",
+    href: "listings",
     isAuthRoute: false,
   },
   {
