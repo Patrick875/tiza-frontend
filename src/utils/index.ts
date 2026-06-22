@@ -18,3 +18,11 @@ export function isValidJSON(val: string) {
     return false;
   }
 }
+
+export function getInitials(val: string): string {
+  if (typeof val !== "string") return "";
+  const split = val.split(" ");
+  return split.length > 1
+    ? `${split[0][0]}${split[1][0]}`.toUpperCase()
+    : `${split[0][0]}`.toLocaleUpperCase();
+}

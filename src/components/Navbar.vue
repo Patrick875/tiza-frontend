@@ -31,12 +31,15 @@
           <button class="p-1" @click="goToCart"><ShoppingCart /></button>
         </div>
         <div v-if="!isAuthenticated" class="flex gap-3 items-center">
-          <button class="py-2 px-4 text-primary font-semibold">Login</button>
-          <button
+          <RouterLink to="auth" class="py-2 px-4 text-primary font-semibold"
+            >Login</RouterLink
+          >
+          <RouterLink
+            to="auth/signup"
             class="py-2 px-4 bg-primary font-semibold text-white rounded-md"
           >
             Signup
-          </button>
+          </RouterLink>
         </div>
 
         <div v-if="isAuthenticated" class="flex gap-3 items-center">

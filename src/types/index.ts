@@ -176,3 +176,23 @@ export interface LocalCartItem {
   leaseEnd: string | Date;
   itemCurrency?: string;
 }
+
+export interface ILogin {
+  email: string;
+  password: string;
+}
+export interface ISignup {
+  first_name: string;
+  last_name: string;
+  phone: string;
+  email: string;
+  password: string;
+}
+
+export interface IUser {
+  email: string;
+  full_name: string;
+  status: string;
+  id: string | number;
+  profilePicture?: string;
+}

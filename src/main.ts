@@ -18,6 +18,16 @@ import {
   MdDeleteoutlineSharp,
   HiInformationCircle,
   CoLocationPin,
+  FcGoogle,
+  FaAppleAlt,
+  FaTwitter,
+  MdLockoutline,
+  MdEmailTwotone,
+  OiShieldCheck,
+  MdPhoneTwotone,
+  OiEye,
+  OiEyeClosed,
+  RiLoader5Fill,
 } from "oh-vue-icons/icons";
 import { createPinia } from "pinia";
 
@@ -45,6 +55,16 @@ addIcons(
   MdDeleteoutlineSharp,
   HiInformationCircle,
   CoLocationPin,
+  FcGoogle,
+  FaAppleAlt,
+  FaTwitter,
+  MdLockoutline,
+  MdEmailTwotone,
+  OiShieldCheck,
+  MdPhoneTwotone,
+  OiEye,
+  OiEyeClosed,
+  RiLoader5Fill,
 );
 
 app.component("v-icon", OhVueIcon);
@@ -54,7 +74,6 @@ app.component("VueQueryDevtools", VueQueryDevtools);
 async function enableMocking() {
   if (import.meta.env.DEV) {
     const { worker } = await import("./mocks/browser");
-
     return worker.start({
       onUnhandledRequest: "bypass",
     });

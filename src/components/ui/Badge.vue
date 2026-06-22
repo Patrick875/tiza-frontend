@@ -5,7 +5,6 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from "vue";
 import { cn } from "@/utils/";
 
 type Variant = "default" | "secondary" | "destructive" | "outline";
