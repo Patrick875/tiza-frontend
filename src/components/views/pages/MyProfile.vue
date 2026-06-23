@@ -1,7 +1,8 @@
-<template>
-  <div>---my-profile</div>
-</template>
-
 <script setup lang="ts"></script>
 
-<style scoped></style>
+<template>
+  <div class="@container/main">
+    <div class=""></div>
+    <div>--my-profile</div>
+  </div>
+</template>

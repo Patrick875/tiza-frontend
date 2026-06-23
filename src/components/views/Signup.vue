@@ -165,6 +165,7 @@ import Label from "../ui/label/Label.vue";
 import Button from "../ui/button/Button.vue";
 import { cn } from "@/utils/index.ts";
 import { useSignup } from "@/services/authService.ts";
+import { useRouter } from "vue-router";
 
 interface SignupForm {
   first_name: string;
@@ -183,6 +184,8 @@ const initialFormValues: SignupForm = {
   password: "",
   password_confirm: "",
 };
+
+const router=useRouter()
 
 const showPassword = ref(false);
 const showConfirmPassword = ref(false);
@@ -204,6 +207,18 @@ const signup = () => {
     email,
     phone,
     password
+  },{
+    onSuccess:()=>{
+      formValues.value={
+        first_name: "",
+        last_name: "",
+        phone: "",
+        email: "",
+        password: "",
+        password_confirm: "",
+      }
+      router.push('/auth')
+    }
   })
 };
 </script>

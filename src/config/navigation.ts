@@ -64,7 +64,7 @@ export const navList: NavItem[] = [
 
   {
     title: "Profile",
-    url: "/admin/profile",
+    url: "/profile",
     to: { name: "my-profile" },
     icon: IconUser,
     access: ["all"],

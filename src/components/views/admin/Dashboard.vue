@@ -1,5 +1,18 @@
 <template>
   <div class="@container/main flex flex-1 flex-col gap-2">
+    <div
+      v-if="!userRoles.includes('lessor')"
+      class="@container/main mx-6 my-4 border border-gray-300 rounded-md p-6 flex justify-between items-center"
+    >
+      <div class="">
+        <p class="text-lg font-semibold">Start leasing your items</p>
+        <p>Setup a leasor account to start leasing your items</p>
+      </div>
+      <div>
+        <Button @click="toProfileCreate"> Create a leasor profile</Button>
+      </div>
+    </div>
+
     <div class="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
       <SectionCards />
       <div class="px-4 lg:px-6">
@@ -13,6 +26,22 @@
 <script setup lang="ts">
 import SectionCards from "@/components/SectionCards.vue";
 import ChartAreaInteractive from "@/components/ChartAreaInteractive.vue";
+import Button from "@/components/ui/button/Button.vue";
+import { useAuthStore } from "@/store/auth";
+import { computed } from "vue";
+import { jwtDecode } from "jwt-decode";
+import { useRouter } from "vue-router";
+
+const router = useRouter();
+const authstore = useAuthStore();
+const accessToken = computed(() => authstore.accessToken);
+
+const decoded: any = jwtDecode(accessToken.value as string);
+const userRoles = decoded?.roles as string[];
+
+const toProfileCreate = () => {
+  router.push("/profile/create");
+};
 
 const data = [
   {

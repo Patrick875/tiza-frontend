@@ -30,6 +30,7 @@ import BookingsAndOrders from "@/components/views/pages/BookingsAndOrders.vue";
 import DisputesAndIssues from "@/components/views/pages/DisputesAndIssues.vue";
 import Payments from "@/components/views/pages/Payments.vue";
 import Transactions from "@/components/views/pages/Transactions.vue";
+import NewProfile from "@/components/views/pages/NewProfile.vue";
 
 const routes = [
   {
@@ -122,11 +123,6 @@ const routes = [
         name: "my-cart",
       },
       {
-        path: "profile",
-        component: MyProfile,
-        name: "my-profile",
-      },
-      {
         path: "earnings",
         component: MyEarnings,
         name: "my-earnings",
@@ -185,6 +181,16 @@ const routes = [
     meta: {
       requiresAuth: true,
     },
+  },
+  {
+    path: "/profile",
+    component: MyProfile,
+    name: "my-profile",
+  },
+  {
+    path: "/profile/create",
+    component: NewProfile,
+    name: "new-profile",
   },
 ];
 const router = createRouter({

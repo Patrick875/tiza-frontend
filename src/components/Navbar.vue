@@ -1,6 +1,6 @@
 <template>
   <nav class="p-4 bg-white font-manrope shadow-xs rounde-sm">
-    <div class="flex justify-between w-full sm:w-[80%] mx-auto">
+    <div class="flex justify-between w-full px-6 mx-auto">
       <ul class="flex gap-4 items-center">
         <li>
           <Logo />
@@ -22,7 +22,7 @@
           >
         </li>
       </ul>
-      <div v-if="!isMobile" class="flex gap-4 items-cengter">
+      <div v-if="!isMobile" class="flex gap-8 items-center">
         <div class="relative">
           <span
             class="absolute -top-3 -right-3 bg-primary-900 text-white h-6 w-6 flex justify-center items-center rounded-full"
@@ -43,15 +43,12 @@
         </div>
 
         <div v-if="isAuthenticated" class="flex gap-3 items-center">
-          <button class="bg-secondary py-2 px-4 font-semibold rounded-md">
+          <button class="bg-secondary/30 py-2 px-4 font-semibold rounded-md">
             List an Item
           </button>
-          <button class="p-1"><Bell /></button>
-          <Avatar
-            src="https://www.shutterstock.com/shutterstock/photos/1865153395/display_1500/stock-photo-portrait-of-young-smiling-woman-looking-at-camera-with-crossed-arms-happy-girl-standing-in-1865153395.jpg"
-            alt="user-avatar"
-            fallback-text="UA"
-          />
+          <Button class="p-1" variant="ghost"><Bell /></Button>
+
+          <NavUserDropdown />
         </div>
       </div>
       <button v-if="isMobile" @click="handleShowMobileMenu">
@@ -64,26 +61,19 @@
 <script setup lang="ts">
 import { navLinks } from "../utils/constants";
 import { Bell, Menu, ShoppingCart } from "@lucide/vue";
-import Avatar from "./ui/Avatar.vue";
 import Logo from "./Logo.vue";
 import { useIsMobile } from "@/composables/isMobile";
 import { computed } from "vue";
 import { useCartStore } from "@/store/cartStore";
 import { useRouter } from "vue-router";
-
-type Props = {
-  user?: {
-    id: number | string;
-    email: string;
-    altImage?: string;
-    name?: string;
-    role?: string;
-  };
-  isAuthenticated: boolean;
-};
+import { useAuthStore } from "@/store/auth.ts";
+import Button from "./ui/button/Button.vue";
+import NavUserDropdown from "./NavUserDropdown.vue";
 
 const router = useRouter();
-const { isAuthenticated } = defineProps<Props>();
+const authStore = useAuthStore();
+const isAuthenticated = computed(() => authStore.isAuthenticated);
+
 const { isMobile } = useIsMobile();
 
 const cartStore = useCartStore();

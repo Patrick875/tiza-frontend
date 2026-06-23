@@ -1,6 +1,6 @@
 <template>
   <main class="bg-[#f5faf6] min-h-screen">
-    <Navbar :isAuthenticated="false" />
+    <Navbar />
     <RouterView />
     <Footer />
   </main>
